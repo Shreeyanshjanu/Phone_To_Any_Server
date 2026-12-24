@@ -1,0 +1,6 @@
+<resources>
+    <style name="PhoneTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#101A30</item>
+    </style>
+</resources>

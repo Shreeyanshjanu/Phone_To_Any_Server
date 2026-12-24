@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phone Cloud · Auth &amp; Dynamic DB</title>
+  <style>
+    :root {
+      --bg: #101a30;
+      --surface: #16223d;
+      --surface-hi: #1e2e52;
+      --border: #2a3b63;
+      --primary: #214ae8;
+      --primary-hi: #4b70ff;
+      --mint: #70efbc;
+      --error: #ff6b7a;
+      --text: #f3f6ff;
+      --muted: #9fb0d1;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #1b2c59 0%, var(--bg) 48%);
+      color: var(--text);
+      font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100svh;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+    h1 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 13px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .auth-box { max-width: 420px; margin: 40px auto; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--surface-hi);
+      color: var(--text);
+      border-color: var(--primary-hi);
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 4px; }
+    input, button {
+      font: inherit;
+      border-radius: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: #0c1426;
+      color: var(--text);
+    }
+    input:focus { outline: none; border-color: var(--primary-hi); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      padding: 10px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn:hover { background: var(--primary-hi); }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { background: var(--surface-hi); }
+    .btn-danger {
+      background: transparent;
+      border: 1px solid rgba(255, 107, 122, 0.45);
+      color: var(--error);
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+    .btn-full { width: 100%; margin-top: 16px; }
+    .msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+    }
+    .msg.err { display: block; background: rgba(255, 107, 122, 0.14); color: var(--error); border: 1px solid rgba(255, 107, 122, 0.35); }
+    .msg.ok { display: block; background: rgba(112, 239, 188, 0.12); color: var(--mint); border: 1px solid rgba(112, 239, 188, 0.35); }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-hi);
+      color: var(--text);
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+    .chip.active { border-color: var(--mint); color: var(--mint); }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+    }
+    th { color: var(--mint); font-weight: 600; }
+    .row-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .code { font-family: var(--mono); font-size: 12px; color: var(--muted); word-break: break-all; }
+    .hidden { display: none !important; }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #163d34;
+      color: var(--mint);
+      font-size: 12px;
+      font-family: var(--mono);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <h1>Phone Cloud Portal</h1>
+          <div class="sub">Auth + Dynamic SQLite Explorer (served from your phone)</div>
+        </div>
+      </div>
+      <div id="userBar" class="row-actions hidden">
+        <span class="pill" id="userBadge"></span>
+        <a class="btn btn-ghost" href="/docs" target="_blank">API Docs</a>
+        <button class="btn btn-ghost" onclick="logout()">Sign out</button>
+      </div>
+    </header>
+
+    <section id="authView" class="card auth-box">
+      <div class="tabs">
+        <button id="tabLogin" class="tab active" onclick="setAuthMode('login')">Sign in</button>
+        <button id="tabRegister" class="tab" onclick="setAuthMode('register')">Register</button>
+      </div>
+      <form id="authForm" onsubmit="submitAuth(event)">
+        <label for="username">Username</label>
+        <input id="username" autocomplete="username" placeholder="alice" required minlength="3">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="••••" required minlength="4">
+        <button class="btn btn-full" type="submit" id="authSubmit">Sign in</button>
+      </form>
+      <div id="authMsg" class="msg"></div>
+      <p class="sub" style="margin-top:14px;">
+        Passwords are hashed with PBKDF2-SHA256. Sessions use HttpOnly cookies (browser) and Bearer tokens (Postman).
+      </p>
+    </section>
+
+    <main id="appView" class="hidden">
+      <div class="grid">
+        <section class="card">
+          <div class="row-actions" style="justify-content:space-between;">
+            <h2 style="margin:0;font-size:16px;">Tables in PHONE_DB</h2>
+            <button class="btn btn-ghost" onclick="loadTables()" style="padding:6px 12px;font-size:13px;">Refresh</button>
+          </div>
+          <p class="sub" style="margin:6px 0 0;">
+            Auto-discovered from SQLite. Tables created here, in the app's Database tab, or via CSV import appear instantly.
+          </p>
+          <div id="tableChips" class="chips"></div>
+          <div id="emptyTables" class="sub" style="margin-top:12px;">No custom tables yet. Create one on the right →</div>
+        </section>
+
+        <section class="card">
+          <h2 style="margin:0;font-size:16px;">Create any table</h2>
+          <form onsubmit="createTable(event)">
+            <label for="newTableName">Table name</label>
+            <input id="newTableName" placeholder="orders" required>
+            <label for="newTableCols">Columns (comma-separated)</label>
+            <input id="newTableCols" placeholder="item, qty, customer" required>
+            <button class="btn btn-full" type="submit">Create table</button>
+          </form>
+          <div id="createMsg" class="msg"></div>
+        </section>
+      </div>
+
+      <section id="tableDetail" class="card hidden">
+        <div class="row-actions" style="justify-content:space-between;">
+          <div>
+            <h2 style="margin:0;font-size:17px;">Table: <span id="activeTableName" style="font-family:var(--mono);color:var(--mint);"></span></h2>
+            <div class="code" id="activeEndpoint"></div>
+          </div>
+          <button class="btn btn-ghost" onclick="loadRows()" style="padding:6px 12px;font-size:13px;">Reload rows</button>
+        </div>
+
+        <form id="insertForm" onsubmit="insertRow(event)" style="margin-top:14px;">
+          <div id="insertFields" class="grid"></div>
+          <button class="btn" type="submit" style="margin-top:12px;">Add row</button>
+        </form>
+        <div id="tableMsg" class="msg"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="rowsHead"></thead>
+            <tbody id="rowsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let authMode = 'login';
+    let tables = {};
+    let activeTable = null;
+    let bearerToken = sessionStorage.getItem('portal_token') || '';
+
+    function headers(extra = {}) {
+      const h = { 'Content-Type': 'application/json', ...extra };
+      if (bearerToken) h['Authorization'] = 'Bearer ' + bearerToken;
+      return h;
+    }
+
+    function showMsg(id, text, ok = false) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = 'msg ' + (ok ? 'ok' : 'err');
+    }
+
+    function clearMsg(id) {
+      const el = document.getElementById(id);
+      el.textContent = '';
+      el.className = 'msg';
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
+      document.getElementById('authSubmit').textContent = mode === 'login' ? 'Sign in' : 'Create account';
+      clearMsg('authMsg');
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, { credentials: 'same-origin', ...opts, headers: headers(opts.headers) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || ('Request failed (' + res.status + ')'));
+      return data;
+    }
+
+    async function submitAuth(e) {
+      e.preventDefault();
+      clearMsg('authMsg');
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      try {
+        const path = authMode === 'login' ? '/api/auth/login' : '/api/auth/register';
+        const data = await api(path, { method: 'POST', body: JSON.stringify({ username, password }) });
+        bearerToken = data.token || '';
+        sessionStorage.setItem('portal_token', bearerToken);
+        enterApp(data.user);
+      } catch (err) {
+        showMsg('authMsg', err.message, false);
+      }
+    }
+
+    async function logout() {
+      await api('/api/auth/logout', { method: 'POST' }).catch(() => {});
+      bearerToken = '';
+      sessionStorage.removeItem('portal_token');
+      activeTable = null;
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('userBar').classList.add('hidden');
+      document.getElementById('authView').classList.remove('hidden');
+    }
+
+    function enterApp(user) {
+      document.getElementById('authView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+      document.getElementById('userBar').classList.remove('hidden');
+      document.getElementById('userBadge').textContent = '@' + user.username;
+      loadTables();
+    }
+
+    async function loadTables() {
+      try {
+        const data = await api('/api/tables');
+        tables = data.tables || {};
+        const names = Object.keys(tables);
+        const chips = document.getElementById('tableChips');
+        chips.innerHTML = '';
+        document.getElementById('emptyTables').classList.toggle('hidden', names.length > 0);
+        names.forEach(name => {
+          const btn = document.createElement('button');
+          btn.className = 'chip' + (name === activeTable ? ' active' : '');
+          btn.textContent = name + ' (' + tables[name].length + ')';
+          btn.onclick = () => selectTable(name);
+          chips.appendChild(btn);
+        });
+        if (activeTable && tables[activeTable]) {
+          selectTable(activeTable);
+        } else if (names.length > 0) {
+          selectTable(names[0]);
+        } else {
+          document.getElementById('tableDetail').classList.add('hidden');
+        }
+      } catch (err) {
+        if (err.message.includes('Sign in') || err.message.includes('session')) logout();
+      }
+    }
+
+    async function createTable(e) {
+      e.preventDefault();
+      clearMsg('createMsg');
+      const name = document.getElementById('newTableName').value.trim();
+      const columns = document.getElementById('newTableCols').value.split(',').map(s => s.trim()).filter(Boolean);
+      try {
+        const data = await api('/api/tables', { method: 'POST', body: JSON.stringify({ name, columns }) });
+        showMsg('createMsg', 'Created table ' + data.created, true);
+        document.getElementById('newTableName').value = '';
+        document.getElementById('newTableCols').value = '';
+        activeTable = data.created;
+        await loadTables();
+      } catch (err) {
+        showMsg('createMsg', err.message, false);
+      }
+    }
+
+    function selectTable(name) {
+      activeTable = name;
+      document.getElementById('tableDetail').classList.remove('hidden');
+      document.getElementById('activeTableName').textContent = name;
+      document.getElementById('activeEndpoint').textContent = location.origin + '/api/tables/' + name;
+      document.querySelectorAll('#tableChips .chip').forEach(el => {
+        el.classList.toggle('active', el.textContent.startsWith(name + ' ('));
+      });
+      const cols = tables[name] || [];
+      const wrap = document.getElementById('insertFields');
+      wrap.innerHTML = '';
+      cols.forEach(c => {
+        const div = document.createElement('div');
+        const lbl = document.createElement('label');
+        lbl.textContent = c.name + ' (' + c.type + ')';
+        const inp = document.createElement('input');
+        inp.name = c.name;
+        inp.placeholder = 'Enter ' + c.name;
+        div.appendChild(lbl);
+        div.appendChild(inp);
+        wrap.appendChild(div);
+      });
+      clearMsg('tableMsg');
+      loadRows();
+    }
+
+    async function loadRows() {
+      if (!activeTable) return;
+      try {
+        const data = await api('/api/tables/' + encodeURIComponent(activeTable));
+        const head = document.getElementById('rowsHead');
+        const body = document.getElementById('rowsBody');
+        head.innerHTML = '';
+        body.innerHTML = '';
+        const htr = document.createElement('tr');
+        data.columns.forEach(col => {
+          const th = document.createElement('th');
+          th.textContent = col;
+          htr.appendChild(th);
+        });
+        if (data.has_rowid) {
+          const th = document.createElement('th');
+          th.textContent = '';
+          htr.appendChild(th);
+        }
+        head.appendChild(htr);
+
+        if (data.rows.length === 0) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = data.columns.length + (data.has_rowid ? 1 : 0);
+          td.textContent = 'No rows yet.';
+          td.style.color = '#9fb0d1';
+          tr.appendChild(td);
+          body.appendChild(tr);
+          return;
+        }
+        data.rows.forEach(row => {
+          const tr = document.createElement('tr');
+          data.columns.forEach(col => {
+            const td = document.createElement('td');
+            td.textContent = row[col] == null ? '' : String(row[col]);
+            tr.appendChild(td);
+          });
+          if (data.has_rowid) {
+            const td = document.createElement('td');
+            const del = document.createElement('button');
+            del.className = 'btn-danger';
+            del.textContent = 'Delete';
+            del.onclick = () => deleteRow(row._rowid_);
+            td.appendChild(del);
+            tr.appendChild(td);
+          }
+          body.appendChild(tr);
+        });
+      } catch (err) {
+        showMsg('tableMsg', err.message, false);
+      }
+    }
+
+    async function insertRow(e) {
+      e.preventDefault();
+      clearMsg('tableMsg');
+      const payload = {};
+      document.querySelectorAll('#insertFields input').forEach(inp => {
+        payload[inp.name] = inp.value;
+      });
+      try {
+        await api('/api/tables/' + encodeURIComponent(activeTable), {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        document.querySelectorAll('#insertFields input').forEach(inp => { inp.value = ''; });
+        showMsg('tableMsg', 'Row added.', true);
+        await loadRows();
+      } catch (err) {
+        showMsg('tableMsg', err.message, false);
+      }
+    }
+
+    async function deleteRow(rowid) {
+      clearMsg('tableMsg');
+      try {
+        await api('/api/tables/' + encodeURIComponent(activeTable) + '/' + rowid, { method: 'DELETE' });
+        await loadRows();
+      } catch (err) {
+        showMsg('tableMsg', err.message, false);
+      }
+    }
+
+    (async function boot() {
+      try {
+        const data = await api('/api/auth/me');
+        enterApp(data.user);
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
