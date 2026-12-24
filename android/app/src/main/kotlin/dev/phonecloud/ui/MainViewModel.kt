@@ -328,6 +328,19 @@ class MainViewModel @Inject constructor(
         }
     }
 
+    fun exportAllData(uri: Uri) {
+        val project = _state.value.selectedProject ?: return
+        viewModelScope.launch {
+            _state.update { it.copy(busy = true, sqlResult = "Exporting all tables and rows...") }
+            runCatching { repository.exportAllData(project, uri) }
+                .onSuccess { output ->
+                    _state.update { it.copy(busy = false, sqlResult = "$output\nSaved as ZIP (schema.sql, dump.sql, tables/*.csv, manifest.json).", message = output) }
+                }
+                .onFailure { e ->
+                    _state.update { it.copy(busy = false, sqlResult = "Error: ${e.message}", error = e.message ?: "Export failed") }
+                }
+        }
+    }
     fun setBindLan(enabled: Boolean) {
         viewModelScope.launch {
             settingsStore.setBindLan(enabled)

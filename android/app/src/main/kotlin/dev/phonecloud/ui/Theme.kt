@@ -8,6 +8,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -27,6 +28,9 @@ val NavySurfaceHigh: Color @Composable @ReadOnlyComposable get() = MaterialTheme
 val TextPrimary: Color @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme.onBackground
 val TextSecondary: Color @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme.onSurfaceVariant
 val OutlineSubtle: Color @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme.outline
+
+val ConsoleBg: Color @Composable @ReadOnlyComposable get() =
+    if (MaterialTheme.colorScheme.background.luminance() < 0.5f) Color(0xFF0A1120) else Color(0xFFE8ECF6)
 
 private val PhoneCloudLightScheme = lightColorScheme(
     primary = CobaltPrimary,

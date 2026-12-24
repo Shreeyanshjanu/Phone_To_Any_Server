@@ -274,6 +274,20 @@ class ProjectRepository(
             }
         }
 
+    suspend fun exportAllData(project: ProjectRecord, destinationUri: Uri): String =
+        withContext(Dispatchers.IO) {
+            val zip = File(projectDir(project), "export.zip")
+            try {
+                val message = python.databaseConsole(projectDir(project).absolutePath, "export_all")
+                require(zip.isFile) { "Export did not produce a ZIP" }
+                context.contentResolver.openOutputStream(destinationUri)?.use { out ->
+                    zip.inputStream().use { input -> input.copyTo(out) }
+                } ?: throw IllegalStateException("Could not write destination file")
+                message
+            } finally {
+                zip.delete()
+            }
+        }
     suspend fun deleteProject(project: ProjectRecord) = withContext(Dispatchers.IO) {
         dao.deleteById(project.id)
         projectDir(project).deleteRecursively()

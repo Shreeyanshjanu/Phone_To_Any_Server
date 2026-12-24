@@ -101,6 +101,7 @@ fun PhoneCloudApp(
     onPickProjectFile: () -> Unit,
     onPickCsvImport: () -> Unit,
     onPickCsvExport: () -> Unit,
+    onPickExportAll: () -> Unit,
     onRequestNotificationsIfNeeded: () -> Unit
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -193,6 +194,7 @@ fun PhoneCloudApp(
                     onRunSqlMode = { mode -> viewModel.runSqlMode(mode) },
                     onImportCsv = onPickCsvImport,
                     onExportCsv = onPickCsvExport,
+                    onExportAll = onPickExportAll,
                     onEnvChange = { text -> viewModel.updateEnvDraft(text) },
                     onSaveEnv = { viewModel.saveEnv() }
                 )
@@ -591,6 +593,7 @@ private fun ProjectDetailScreen(
     onRunSqlMode: (String) -> Unit,
     onImportCsv: () -> Unit,
     onExportCsv: () -> Unit,
+    onExportAll: () -> Unit,
     onEnvChange: (String) -> Unit,
     onSaveEnv: () -> Unit
 ) {
@@ -691,7 +694,8 @@ private fun ProjectDetailScreen(
                     onBackup = { onRunSqlMode("backup") },
                     onRestore = { onRunSqlMode("restore") },
                     onImportCsv = onImportCsv,
-                    onExportCsv = onExportCsv
+                    onExportCsv = onExportCsv,
+                    onExportAll = onExportAll
                 )
                 4 -> EnvTab(
                     envText = state.envDraft,
@@ -1011,7 +1015,7 @@ private fun LogsTab(
         Surface(
             modifier = Modifier
                 .fillMaxSize(),
-            color = Color(0xFF0A1120),
+            color = ConsoleBg,
             shape = RoundedCornerShape(12.dp)
         ) {
             Text(
@@ -1037,7 +1041,8 @@ private fun DatabaseTab(
     onBackup: () -> Unit,
     onRestore: () -> Unit,
     onImportCsv: () -> Unit,
-    onExportCsv: () -> Unit
+    onExportCsv: () -> Unit,
+    onExportAll: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -1065,11 +1070,14 @@ private fun DatabaseTab(
             OutlinedButton(onClick = onImportCsv) { Text("Import CSV") }
             OutlinedButton(onClick = onExportCsv) { Text("Export CSV") }
         }
+        FilledTonalButton(onClick = onExportAll, modifier = Modifier.fillMaxWidth()) {
+            Text("Export all data (ZIP): schemas + every row")
+        }
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
-            color = Color(0xFF0A1120),
+            color = ConsoleBg,
             shape = RoundedCornerShape(12.dp)
         ) {
             Text(

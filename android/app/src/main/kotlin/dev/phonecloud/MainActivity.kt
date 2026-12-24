@@ -47,6 +47,14 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private val exportAllLauncher = registerForActivityResult(
+        ActivityResultContracts.CreateDocument("application/zip")
+    ) { uri ->
+        if (uri != null) {
+            viewModel.exportAllData(uri)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -71,6 +79,11 @@ class MainActivity : ComponentActivity() {
                     },
                     onPickCsvExport = {
                         exportCsvLauncher.launch("result.csv")
+                    },
+                    onPickExportAll = {
+                        val name = viewModel.state.value.selectedProject?.title
+                            ?.replace(Regex("[^A-Za-z0-9_-]+"), "_")?.trim('_')?.ifEmpty { null } ?: "project"
+                        exportAllLauncher.launch("${name}_database_export.zip")
                     },
                     onRequestNotificationsIfNeeded = ::requestNotificationPermissionIfNeeded
                 )
