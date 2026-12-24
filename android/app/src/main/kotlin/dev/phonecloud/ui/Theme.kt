@@ -3,6 +3,9 @@ package dev.phonecloud.ui
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -10,17 +13,41 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-val NavyBg = Color(0xFF101A30)
-val NavySurface = Color(0xFF16223D)
-val NavySurfaceHigh = Color(0xFF1E2E52)
+// Brand accents (same in both themes)
 val CobaltPrimary = Color(0xFF214AE8)
 val CobaltBright = Color(0xFF5D7FFF)
 val MintAccent = Color(0xFF70EFBC)
 val AmberWarn = Color(0xFFFFC857)
 val RoseError = Color(0xFFFF6B7A)
-val TextPrimary = Color(0xFFF3F6FF)
-val TextSecondary = Color(0xFF9FB0D1)
-val OutlineSubtle = Color(0xFF2A3B63)
+
+// Surface/text roles resolve from the active (light or dark) scheme
+val NavyBg: Color @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme.background
+val NavySurface: Color @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme.surface
+val NavySurfaceHigh: Color @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme.surfaceVariant
+val TextPrimary: Color @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme.onBackground
+val TextSecondary: Color @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme.onSurfaceVariant
+val OutlineSubtle: Color @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme.outline
+
+private val PhoneCloudLightScheme = lightColorScheme(
+    primary = CobaltPrimary,
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFFDCE3FF),
+    onPrimaryContainer = Color(0xFF0A1A5C),
+    secondary = Color(0xFF0F8A5F),
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFCDF5E3),
+    onSecondaryContainer = Color(0xFF053A27),
+    tertiary = Color(0xFFB7791F),
+    background = Color(0xFFF4F6FB),
+    onBackground = Color(0xFF0E1628),
+    surface = Color.White,
+    onSurface = Color(0xFF0E1628),
+    surfaceVariant = Color(0xFFE8ECF6),
+    onSurfaceVariant = Color(0xFF4A5876),
+    outline = Color(0xFFCBD3E4),
+    error = Color(0xFFC62839),
+    onError = Color.White
+)
 
 private val PhoneCloudColorScheme = darkColorScheme(
     primary = CobaltBright,
@@ -32,13 +59,13 @@ private val PhoneCloudColorScheme = darkColorScheme(
     secondaryContainer = Color(0xFF163D34),
     onSecondaryContainer = MintAccent,
     tertiary = AmberWarn,
-    background = NavyBg,
-    onBackground = TextPrimary,
-    surface = NavySurface,
-    onSurface = TextPrimary,
-    surfaceVariant = NavySurfaceHigh,
-    onSurfaceVariant = TextSecondary,
-    outline = OutlineSubtle,
+    background = Color(0xFF101A30),
+    onBackground = Color(0xFFF3F6FF),
+    surface = Color(0xFF16223D),
+    onSurface = Color(0xFFF3F6FF),
+    surfaceVariant = Color(0xFF1E2E52),
+    onSurfaceVariant = Color(0xFF9FB0D1),
+    outline = Color(0xFF2A3B63),
     error = RoseError,
     onError = Color(0xFF2B060B)
 )
@@ -75,9 +102,9 @@ val MonoStyle = TextStyle(
 )
 
 @Composable
-fun PhoneCloudTheme(content: @Composable () -> Unit) {
+fun PhoneCloudTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = PhoneCloudColorScheme,
+        colorScheme = if (darkTheme) PhoneCloudColorScheme else PhoneCloudLightScheme,
         typography = PhoneCloudTypography,
         content = content
     )

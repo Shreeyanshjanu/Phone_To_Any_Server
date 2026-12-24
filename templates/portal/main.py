@@ -5,7 +5,7 @@ import re
 import secrets
 import sqlite3
 import time
-from contextlib import closing
+from contextlib import asynccontextmanager, closing
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -13,13 +13,20 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
-app = FastAPI(title="Auth & Dynamic DB Portal")
+@asynccontextmanager
+async def lifespan(_app):
+    init_db()
+    yield
+
+
+app = FastAPI(title="Auth & Dynamic DB Portal", lifespan=lifespan)
 
 BASE_DIR = Path(__file__).resolve().parent
 INDEX_HTML = BASE_DIR / "static" / "index.html"
 IDENTIFIER_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,47}$")
 INTERNAL_TABLES = {"users", "sessions"}
 SESSION_COOKIE = "portal_session"
+SESSION_TTL = 7 * 24 * 3600
 
 
 class AuthPayload(BaseModel):
@@ -153,18 +160,14 @@ def current_user(
             SELECT u.id, u.username, u.created_at
             FROM sessions s
             JOIN users u ON u.id = s.user_id
-            WHERE s.token_hash = ?
+            WHERE s.token_hash = ? AND s.created_at > ?
             """,
-            (token_hash,),
+            (token_hash, int(time.time()) - SESSION_TTL),
         ).fetchone()
     if not row:
         raise HTTPException(status_code=401, detail="Invalid or expired session")
     return {"id": row["id"], "username": row["username"], "created_at": row["created_at"]}
 
-
-@app.on_event("startup")
-def on_startup() -> None:
-    init_db()
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -187,8 +190,8 @@ def register(payload: AuthPayload, response: Response) -> Dict[str, Any]:
     password = payload.password
     if len(username) < 3 or len(username) > 40:
         raise HTTPException(status_code=400, detail="Username must be 3–40 characters")
-    if len(password) < 4:
-        raise HTTPException(status_code=400, detail="Password must be at least 4 characters")
+    if len(password) < 8 or len(password) > 128:
+        raise HTTPException(status_code=400, detail="Password must be 8-128 characters")
 
     pw_hash = hash_password(password)
     raw_token = secrets.token_urlsafe(32)
@@ -213,6 +216,7 @@ def register(payload: AuthPayload, response: Response) -> Dict[str, Any]:
         httponly=True,
         samesite="lax",
         path="/",
+        max_age=SESSION_TTL,
     )
     return {"user": {"id": user_id, "username": username}, "token": raw_token}
 
@@ -240,6 +244,7 @@ def login(payload: AuthPayload, response: Response) -> Dict[str, Any]:
         httponly=True,
         samesite="lax",
         path="/",
+        max_age=SESSION_TTL,
     )
     return {"user": {"id": row["id"], "username": row["username"]}, "token": raw_token}
 

@@ -87,7 +87,7 @@ class Guard:
 
         async def report(event):
             if event["type"] == "http.response.start":
-                print(f"{scope['method']} · {event['status']}")
+                print(f"{scope['method']} {path[:120]} · {event['status']}")
             await send(event)
 
         await self.app(scope, replay, report)

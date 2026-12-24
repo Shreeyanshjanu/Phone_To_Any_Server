@@ -75,6 +75,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -244,12 +245,12 @@ fun PhoneCloudApp(
                         shape = RoundedCornerShape(14.dp)
                     ) {
                         Row(
-                            modifier = Modifier.padding(14.dp),
+                            modifier = Modifier.padding(16.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            KindBadge(template.kind)
-                            Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
+                                KindBadge(template.kind)
+                                Spacer(Modifier.height(8.dp))
                                 Text(template.title, style = MaterialTheme.typography.titleMedium)
                                 Text(
                                     template.description,
@@ -1220,10 +1221,11 @@ private fun SettingsScreen(
 
 @Composable
 private fun KindBadge(kind: ProjectKind) {
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val (bg, fg) = when (kind) {
-        ProjectKind.FAST_API -> Color(0xFF1A3A7A) to Color(0xFF9EC0FF)
-        ProjectKind.STATIC -> Color(0xFF163D34) to MintAccent
-        ProjectKind.PYTHON -> Color(0xFF3E3114) to AmberWarn
+        ProjectKind.FAST_API -> if (dark) Color(0xFF1A3A7A) to Color(0xFF9EC0FF) else Color(0xFFDCE3FF) to Color(0xFF1E3FBF)
+        ProjectKind.STATIC -> if (dark) Color(0xFF163D34) to MintAccent else Color(0xFFCDF5E3) to Color(0xFF0B6B49)
+        ProjectKind.PYTHON -> if (dark) Color(0xFF3E3114) to AmberWarn else Color(0xFFFFF0CC) to Color(0xFF8A5A00)
     }
     Box(
         modifier = Modifier
