@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%235D7FFF' d='M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z'/></svg>">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0B1324;--bg2:#101A30;--surface:#16223D;--surface2:#1E2E52;--line:#2A3B63;--text:#F3F6FF;--muted:#9FB0D1;--cobalt:#214AE8;--cobalt2:#5D7FFF;--mint:#70EFBC;--amber:#FFC857;--rose:#FF6B7A;--radius:18px;--mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Satoshi',system-ui,-apple-system,Segoe UI,sans-serif}
 [data-theme=light]{--bg:#F4F6FB;--bg2:#EAEFF8;--surface:#FFFFFF;--surface2:#E8ECF6;--line:#CBD3E4;--text:#0E1628;--muted:#4A5876;--mint:#0B8A5C;--amber:#A86B00;--rose:#C62839;--cobalt2:#214AE8}
@@ -103,7 +103,7 @@ pre{background:#0A1120;color:#DCE6FF;border-radius:14px;padding:18px;overflow:au
 .steps{display:grid;gap:14px;counter-reset:s}
 .step{display:grid;grid-template-columns:48px 1fr;gap:16px;background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:var(--radius);padding:20px}
 .step::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:12px;background:var(--cobalt);color:#fff;font-weight:900;display:grid;place-items:center}
-.step>div,.tpl>*,.console>*,.dl>*{min-width:0}
+.hero-grid>*,.step>div,.tpl>*,.console>*,.dl>*{min-width:0}
 .step h3{font-size:17px;margin-bottom:8px}
 .cmd{position:relative}.cmd pre{padding-right:80px;margin-top:6px}
 .copy{position:absolute;top:10px;right:10px;background:#1E2E52;color:#DCE6FF;border:0;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;font-family:var(--sans);font-weight:700}
@@ -112,19 +112,25 @@ pre{background:#0A1120;color:#DCE6FF;border-radius:14px;padding:18px;overflow:au
 .dl .btn-primary{background:#fff;color:#1534b8}
 .dl .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{overflow-wrap:anywhere}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.dot{animation:none}html{scroll-behavior:auto}}
-@media (max-width:900px){.hero-grid,.tpl,.console,.dl{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.navlinks{display:none}.iconbtn{margin-left:auto}.hero{padding-top:48px}.dl{padding:34px}}
-@media (max-width:560px){.grid3,.stats{grid-template-columns:1fr}.wrap{padding:0 18px}section{padding:64px 0}nav .btn{display:none}.lead{font-size:17px}}
+@media (max-width:900px){.hero-grid,.tpl,.console,.dl{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.navlinks{display:none}.langbtn{margin-left:auto}.hero{padding-top:48px}.dl{padding:34px}}
+@media (max-width:560px){nav .wrap{gap:10px}.brand{font-size:15px;white-space:nowrap;gap:8px}.langbtn{padding:0 10px}.grid3,.stats{grid-template-columns:1fr}.wrap{padding:0 18px}section{padding:64px 0}nav .btn{display:none}.lead{font-size:17px}}
+:lang(hi) body,html[lang=hi] body{font-family:'Satoshi','Noto Sans Devanagari',system-ui,sans-serif}
+html[lang=hi] h1,html[lang=hi] h2{line-height:1.25;letter-spacing:0}
+html[lang=hi] .lead,html[lang=hi] .card p,html[lang=hi] .sec-head p{line-height:1.75}
+.langbtn{background:var(--surface);border:1px solid var(--line);color:var(--text);height:38px;padding:0 12px;border-radius:10px;cursor:pointer;font-weight:700;font-family:'Noto Sans Devanagari',var(--sans);font-size:14px}
+@media (max-width:360px){.bname{display:none}}
 :focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="brand" href="#top" aria-label="Phone to Any Server home"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>Phone to Any Server</a>
+  <a class="brand" href="#top" aria-label="Phone to Any Server home"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg><span class="bname">Phone to Any Server</span></a>
   <div class="navlinks"><a href="#features">Features</a><a href="#templates">Templates</a><a href="#console">Try the API</a><a href="#setup">Setup</a></div>
+  <button class="langbtn" id="lang" aria-label="भाषा बदलें / Switch language">हिंदी</button>
   <button class="iconbtn" id="theme" aria-label="Toggle light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
   <a class="btn btn-primary btn-sm" href="#download">Download APK</a>
 </div></nav>
@@ -234,7 +240,7 @@ setInterval(()=>{const r=deadline?Math.max(0,deadline-Date.now()):30*60e3;$('#ti
 renderPhone();
 // templates
 const T={
- 'Pocket Notes API':{d:'FastAPI + SQLite CRUD service with interactive /docs.',f:['Create, list, search, edit, pin and delete notes','Pagination and input validation (422 on bad input)','Private SQLite file via PHONE_DB'],c:`<span class="k">@app.post</span>(<span class="s">"/notes"</span>, status_code=<span class="s">201</span>)
+ 'Pocket Notes API':{d:'FastAPI + SQLite CRUD service with interactive /docs.',f:['Create, list, search, edit, pin and delete notes','Pagination and input validation (422 on bad input)','Private SQLite file via PHONE_DB'],hd:'इंटरैक्टिव /docs के साथ FastAPI + SQLite CRUD सर्विस।',hf:['नोट्स बनाएँ, देखें, खोजें, बदलें, पिन करें और हटाएँ','पेजिनेशन और इनपुट जाँच (गलत इनपुट पर 422)','PHONE_DB के ज़रिए निजी SQLite फ़ाइल'],c:`<span class="k">@app.post</span>(<span class="s">"/notes"</span>, status_code=<span class="s">201</span>)
 <span class="k">def</span> create_note(note: NoteIn):
     now = int(time.time())
     <span class="k">with</span> closing(db()) <span class="k">as</span> conn, conn:
@@ -242,18 +248,18 @@ const T={
             <span class="s">"INSERT INTO notes_v2(text, pinned, created_at, updated_at) VALUES (?,?,?,?)"</span>,
             (note.text, int(note.pinned), now, now))
         <span class="k">return</span> fetch(conn, cur.lastrowid)`},
- 'Auth & Data Portal':{d:'Login website plus dynamic SQLite tables — no hardcoded schema.',f:['Register, login, logout with PBKDF2 password hashing','Bearer token or HttpOnly cookie sessions, 7-day expiry','Create tables and rows from the browser; identifiers validated'],c:`<span class="k">@app.post</span>(<span class="s">"/api/auth/login"</span>)
+ 'Auth & Data Portal':{d:'Login website plus dynamic SQLite tables — no hardcoded schema.',f:['Register, login, logout with PBKDF2 password hashing','Bearer token or HttpOnly cookie sessions, 7-day expiry','Create tables and rows from the browser; identifiers validated'],hd:'लॉगिन वेबसाइट और डायनामिक SQLite टेबल — कोई तय स्कीमा नहीं।',hf:['PBKDF2 पासवर्ड हैशिंग के साथ रजिस्टर, लॉगिन और लॉगआउट','Bearer टोकन या HttpOnly कुकी सेशन, 7 दिन में समाप्त','ब्राउज़र से टेबल और पंक्तियाँ बनाएँ; नामों की जाँच होती है'],c:`<span class="k">@app.post</span>(<span class="s">"/api/auth/login"</span>)
 <span class="k">def</span> login(payload: AuthPayload, response: Response):
     row = conn.execute(<span class="s">"SELECT id, username, password_hash FROM users WHERE username = ?"</span>, (username,)).fetchone()
     <span class="k">if not</span> row <span class="k">or not</span> verify_password(payload.password, row[<span class="s">"password_hash"</span>]):
         <span class="k">raise</span> HTTPException(<span class="s">401</span>, <span class="s">"Invalid username or password"</span>)
     raw_token = secrets.token_urlsafe(<span class="s">32</span>)`},
- 'Static Website':{d:'Responsive HTML landing page served over HTTP.',f:['Drop in any index.html, CSS and assets','Source files (.py, .db, dotfiles) are never served','Share the LAN URL with anyone on your Wi-Fi'],c:`<span class="c">&lt;!-- index.html --&gt;</span>
+ 'Static Website':{d:'Responsive HTML landing page served over HTTP.',f:['Drop in any index.html, CSS and assets','Source files (.py, .db, dotfiles) are never served','Share the LAN URL with anyone on your Wi-Fi'],hd:'HTTP पर चलने वाला रिस्पॉन्सिव HTML लैंडिंग पेज।',hf:['कोई भी index.html, CSS और फ़ाइलें डालें','सोर्स फ़ाइलें (.py, .db, छिपी फ़ाइलें) कभी नहीं दिखतीं','अपने Wi-Fi पर किसी के साथ भी LAN URL शेयर करें'],c:`<span class="c">&lt;!-- index.html --&gt;</span>
 &lt;main&gt;
   &lt;h1&gt;Hello from my phone&lt;/h1&gt;
   &lt;p&gt;This page is served by an Android device.&lt;/p&gt;
 &lt;/main&gt;`},
- 'Python Script':{d:'Background Python 3.13 task with live log output.',f:['Runs in its own worker process','stdout/stderr streamed to the Logs tab','APP_* secrets are redacted from logs'],c:`<span class="k">import</span> os, time
+ 'Python Script':{d:'Background Python 3.13 task with live log output.',f:['Runs in its own worker process','stdout/stderr streamed to the Logs tab','APP_* secrets are redacted from logs'],hd:'लाइव लॉग के साथ बैकग्राउंड में चलने वाला Python 3.13 टास्क।',hf:['अपनी अलग वर्कर प्रोसेस में चलता है','stdout/stderr सीधे Logs टैब में दिखता है','APP_* सीक्रेट लॉग में छिपा दिए जाते हैं'],c:`<span class="k">import</span> os, time
 
 <span class="k">for</span> step <span class="k">in</span> range(<span class="s">5</span>):
     print(f<span class="s">"{os.environ['PHONE_PROJECT']} · step {step + 1}/5"</span>)
@@ -261,8 +267,9 @@ const T={
 print(<span class="s">"Done!"</span>)`}};
 const tabs=$('#tplTabs');
 Object.keys(T).forEach((k,i)=>{const b=document.createElement('button');b.className='tab';b.role='tab';b.textContent=k;b.setAttribute('aria-selected',i===0);b.onclick=()=>showTpl(k);tabs.appendChild(b)});
-function showTpl(k){[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===k));const t=T[k];$('#tplInfo').innerHTML=`<h3>${k}</h3><p>${t.d}</p><ul>${t.f.map(x=>`<li>${x}</li>`).join('')}</ul>`;$('#tplCode').innerHTML=t.c}
+function showTpl(k){[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===k));const t=T[k],h=document.documentElement.lang==='hi';$('#tplInfo').innerHTML=`<h3>${k}</h3><p>${h?t.hd:t.d}</p><ul>${(h?t.hf:t.f).map(x=>`<li>${x}</li>`).join('')}</ul>`;$('#tplCode').innerHTML=t.c}
 showTpl('Pocket Notes API');
+window.currentTpl=()=>[...tabs.children].find(b=>b.getAttribute('aria-selected')==='true').textContent;
 // API console simulation
 let notes=[],nid=1;const now=()=>Math.floor(Date.now()/1e3);
 const reqs=[
@@ -281,8 +288,51 @@ $('#eps').addEventListener('click',async e=>{const b=e.target.closest('.ep');if(
   await new Promise(r=>setTimeout(r,260+Math.random()*200));
   const [code,res]=fn();const cls=code<300?'ok':code<500?'warn':'err';
   out.innerHTML=`<span class="c">$ curl -X ${m} http://10.0.0.42:53001${path}${body?` -d '${JSON.stringify(body)}'`:''}</span>\n\n<span class="status ${cls}">HTTP/1.1 ${code} ${({200:'OK',201:'Created',204:'No Content',404:'Not Found',422:'Unprocessable Entity'})[code]}</span>\n${res===null?'':JSON.stringify(res,null,2).replace(/</g,'&lt;')}`});
+
+// ---- Hindi / English ----
+const HI={
+ '.navlinks a:nth-child(1)':'फ़ीचर्स','.navlinks a:nth-child(2)':'टेम्पलेट','.navlinks a:nth-child(3)':'API आज़माएँ','.navlinks a:nth-child(4)':'सेटअप',
+ 'nav .btn-primary':'APK डाउनलोड करें',
+ '.eyebrow':'<span class="dot"></span> Python 3.13 · FastAPI · SQLite — Android पर',
+ 'h1':'आपका फ़ोन अब एक <span class="grad">सर्वर</span> है।',
+ '.lead':'अपने Android फ़ोन से ही FastAPI बैकएंड, स्टैटिक वेबसाइट और Python स्क्रिप्ट चलाएँ। हर प्रोजेक्ट को अपनी अलग प्रोसेस, अपना निजी SQLite डेटाबेस और एक URL मिलता है, जिसे आपके नेटवर्क का कोई भी डिवाइस खोल सकता है।',
+ '.ctas .btn-primary':'⬇ Android के लिए डाउनलोड करें','.ctas .btn-ghost':'★ GitHub पर देखें',
+ '.meta':'<span>रूट की ज़रूरत नहीं</span><span>बिना इंटरनेट भी चलता है</span><span>Android 9+</span><span>ओपन सोर्स</span>',
+ '.hint':'<b>Run</b> दबाएँ — यह प्रीव्यू असली ऐप की तरह काम करता है।',
+ '#features .sec-head':'<span class="kicker">फ़ीचर्स</span><h2>आपकी जेब में एक असली बैकएंड टूलकिट</h2><p>बैकएंड डेवलपमेंट का प्रोटोटाइप बनाने, डेमो दिखाने या सिखाने के लिए सब कुछ — बिना लैपटॉप और बिना क्लाउड के खर्च के।</p>',
+ '#features .card:nth-child(1)':'<div class="ic">⚡</div><h3>फ़ोन पर FastAPI</h3><p>Uvicorn आपका ऐप इंटरैक्टिव <code>/docs</code>, रिक्वेस्ट सीमा और हेल्थ चेक के साथ चलाता है।</p>',
+ '#features .card:nth-child(2)':'<div class="ic">🧱</div><h3>3 अलग-अलग वर्कर</h3><p>एक साथ तीन प्रोजेक्ट तक चलाएँ, हर एक अपनी Android प्रोसेस में और सेशन टाइमर के साथ।</p>',
+ '#features .card:nth-child(3)':'<div class="ic">🗄️</div><h3>हर प्रोजेक्ट का निजी SQLite</h3><p>क्वेरी कंसोल, स्कीमा व्यू, बैकअप/रिस्टोर और CSV इम्पोर्ट/एक्सपोर्ट पहले से मौजूद।</p>',
+ '#features .card:nth-child(4)':'<div class="ic">📦</div><h3>सारा डेटा एक्सपोर्ट करें</h3><p>एक टैप में ZIP डाउनलोड करें — इसमें हर स्कीमा, हर पंक्ति CSV में, रिस्टोर होने वाला SQL डंप और एक मैनिफ़ेस्ट होता है।</p>',
+ '#features .card:nth-child(5)':'<div class="ic">📁</div><h3>इम्पोर्ट और एडिट</h3><p>.zip, .py या .html इम्पोर्ट करें, ऐप में ही फ़ाइलें बदलें और <code>APP_*</code> एनवायरनमेंट वेरिएबल सेट करें।</p>',
+ '#features .card:nth-child(6)':'<div class="ic">🛡️</div><h3>शुरू से सुरक्षित</h3><p>ZIP पाथ की जाँच, ATTACH/PRAGMA पर रोक, लॉग में सीक्रेट छिपे रहते हैं, और LAN चालू किए बिना सिर्फ़ फ़ोन पर ही खुलता है।</p>',
+ '#templates .sec-head':'<span class="kicker">टेम्पलेट</span><h2>तैयार प्रोजेक्ट से शुरुआत करें</h2><p>चार बने-बनाए प्रोजेक्ट, जिन्हें एक टैप में चलाकर सीधे फ़ोन पर बदल सकते हैं।</p>',
+ '#console .sec-head':'<span class="kicker">API आज़माएँ</span><h2>Pocket Notes, आपके ब्राउज़र में</h2><p>ऐप के साथ आने वाले Pocket Notes API का सिमुलेशन। रिक्वेस्ट भेजें और जवाब देखें — व्यवहार फ़ोन जैसा ही है, वैलिडेशन एरर समेत।</p>',
+ '.stat:nth-child(1) span':'Postman जाँचें पास','.stat:nth-child(2) span':'कलेक्शन में API रिक्वेस्ट','.stat:nth-child(3) span':'एक साथ चलने वाली वर्कर प्रोसेस','.stat:nth-child(4) span':'बने-बनाए प्रोजेक्ट टेम्पलेट',
+ '#setup .sec-head':'<span class="kicker">सेटअप</span><h2>खुद बिल्ड करें</h2><p>JDK 21, Android SDK 36 और Python 3.13 चाहिए। पूरी जानकारी README में है।</p>',
+ '.step:nth-child(1) h3':'रिपॉज़िटरी क्लोन करें','.step:nth-child(2) h3':'Python बिल्ड एनवायरनमेंट बनाएँ','.step:nth-child(3) h3':'Gradle को अपना Android SDK बताएँ','.step:nth-child(4) h3':'बिल्ड, टेस्ट और इंस्टॉल करें',
+ '.dl > div:first-child':'<h2>ऐप पाएँ</h2><p>Android 9 और नए वर्ज़न के लिए डीबग बिल्ड v0.1.0 (arm64 और x86_64)। पूछे जाने पर “अनजान ऐप इंस्टॉल करें” की अनुमति दें।</p>',
+ '.dl .btn-primary':'⬇ APK डाउनलोड करें','.dl .btn-ghost':'रिलीज़ नोट्स',
+ 'footer .wrap > span':'Phone to Any Server · Kotlin, Jetpack Compose और Chaquopy से बना',
+ '#out:not([data-used])':'बाईं ओर से कोई रिक्वेस्ट चुनकर भेजें।'
+};
+const EN={};
+function setLang(l){
+  document.documentElement.lang=l;
+  for(const [sel,hi] of Object.entries(HI)){const el=document.querySelector(sel);if(!el)continue;if(!(sel in EN))EN[sel]=el.innerHTML;el.innerHTML=l==='hi'?hi:EN[sel]}
+  document.querySelectorAll('.copy').forEach(b=>b.textContent=l==='hi'?'कॉपी':'Copy');
+  $('#lang').textContent=l==='hi'?'English':'हिंदी';
+  document.title=l==='hi'?'Phone to Any Server — Android पर FastAPI, वेबसाइट और Python चलाएँ':'Phone to Any Server — host FastAPI, websites and Python on Android';
+  showTpl(window.currentTpl());
+  document.querySelectorAll('.stat [data-n]').forEach(n=>{if(n.closest('.reveal.in'))n.textContent=n.dataset.n});
+  localStorage.setItem('lang',l);
+}
+$('#lang').onclick=()=>setLang(document.documentElement.lang==='hi'?'en':'hi');
+$('#eps').addEventListener('click',()=>$('#out').setAttribute('data-used',''),true);
+const qlang=new URLSearchParams(location.search).get('lang');
+setLang(qlang==='hi'||qlang==='en'?qlang:(localStorage.getItem('lang')||'en'));
 // copy buttons
-document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const t=b.previousElementSibling.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',1500)});
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const t=b.previousElementSibling.textContent;try{await navigator.clipboard.writeText(t);b.textContent=document.documentElement.lang==='hi'?'कॉपी हो गया':'Copied'}catch{b.textContent='Select & copy'}setTimeout(()=>b.textContent=document.documentElement.lang==='hi'?'कॉपी':'Copy',1500)});
 // reveal + counters
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');const n=e.target.querySelector('[data-n]');if(n){const to=+n.dataset.n;let v=0;const st=setInterval(()=>{v=Math.min(to,v+Math.ceil(to/30));n.textContent=v;if(v>=to)clearInterval(st)},30)}io.unobserve(e.target)}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));

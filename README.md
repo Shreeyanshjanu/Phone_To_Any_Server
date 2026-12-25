@@ -3,7 +3,7 @@
 [![Website](https://img.shields.io/badge/website-live-5D7FFF)](https://shreeyanshjanu.github.io/Phone_To_Any_Server/)
 [![Download APK](https://img.shields.io/badge/download-APK-70EFBC)](https://github.com/Shreeyanshjanu/Phone_To_Any_Server/releases/latest)
 
-**Live site:** https://shreeyanshjanu.github.io/Phone_To_Any_Server/
+**Live site:** https://shreeyanshjanu.github.io/Phone_To_Any_Server/ (हिंदी: https://shreeyanshjanu.github.io/Phone_To_Any_Server/?lang=hi)
 **Download the app:** [latest APK](https://github.com/Shreeyanshjanu/Phone_To_Any_Server/releases/latest/download/PhoneToAnyServer-0.1.0-debug.apk) (Android 9+)
 
 Android app (Kotlin + Jetpack Compose + Hilt + Room) that hosts FastAPI apps, static websites and Python 3.13 scripts directly on the phone using embedded Python (Chaquopy).
