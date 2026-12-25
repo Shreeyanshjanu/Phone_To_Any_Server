@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone to Any Server — host FastAPI, websites and Python on Android</title>
+<meta name="description" content="Turn your Android phone into a pocket server. Run FastAPI apps, static websites and Python 3.13 scripts with a private SQLite database per project.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%235D7FFF' d='M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z'/></svg>">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1324;--bg2:#101A30;--surface:#16223D;--surface2:#1E2E52;--line:#2A3B63;--text:#F3F6FF;--muted:#9FB0D1;--cobalt:#214AE8;--cobalt2:#5D7FFF;--mint:#70EFBC;--amber:#FFC857;--rose:#FF6B7A;--radius:18px;--mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Satoshi',system-ui,-apple-system,Segoe UI,sans-serif}
+[data-theme=light]{--bg:#F4F6FB;--bg2:#EAEFF8;--surface:#FFFFFF;--surface2:#E8ECF6;--line:#CBD3E4;--text:#0E1628;--muted:#4A5876;--mint:#0B8A5C;--amber:#A86B00;--rose:#C62839;--cobalt2:#214AE8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+code,.mono{font-family:var(--mono)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.brand svg{color:var(--cobalt2)}
+.navlinks{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--muted)}
+.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--text)}
+.iconbtn{background:var(--surface);border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:10px;display:grid;place-items:center;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;font-family:inherit}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--cobalt);color:#fff;box-shadow:0 8px 30px -8px color-mix(in srgb,var(--cobalt) 70%,transparent)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-sm{padding:8px 14px;font-size:14px}
+/* hero */
+.hero{padding:80px 0 60px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,color-mix(in srgb,var(--cobalt) 35%,transparent),transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mint);background:color-mix(in srgb,var(--mint) 12%,transparent);padding:6px 12px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 var(--mint);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--mint) 60%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(40px,5.6vw,68px);line-height:1.03;letter-spacing:-.03em;font-weight:900;margin:20px 0 18px}
+h1 .grad{background:linear-gradient(90deg,var(--cobalt2),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--muted);max-width:560px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 22px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.meta span::before{content:"✓ ";color:var(--mint);font-weight:700}
+/* phone mock */
+.phone{width:320px;max-width:100%;margin:0 auto;aspect-ratio:9/19;background:#000;border-radius:44px;padding:11px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px var(--line)}
+.screen{height:100%;border-radius:34px;background:var(--bg2);overflow:hidden;display:flex;flex-direction:column;font-size:13px}
+.sbar{display:flex;justify-content:space-between;padding:10px 20px 4px;font-size:11px;color:var(--muted);font-weight:700}
+.appbar{padding:10px 18px 6px}.appbar b{font-size:17px;display:block}.appbar small{color:var(--muted)}
+.list{padding:8px 12px;display:flex;flex-direction:column;gap:9px;overflow:auto}
+.pcard{background:var(--surface);border-radius:14px;padding:11px 12px;display:flex;align-items:center;gap:10px;transition:background .2s}
+.pcard .info{flex:1;min-width:0}.pcard .t{font-weight:700;font-size:13.5px}.pcard .e{color:var(--muted);font-size:11px;font-family:var(--mono)}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;margin-bottom:4px}
+.b-api{background:color-mix(in srgb,var(--cobalt2) 22%,transparent);color:var(--cobalt2)}
+.b-site{background:color-mix(in srgb,var(--mint) 18%,transparent);color:var(--mint)}
+.b-py{background:color-mix(in srgb,var(--amber) 20%,transparent);color:var(--amber)}
+.run{border:0;border-radius:999px;padding:7px 13px;font-weight:700;font-size:12px;cursor:pointer;background:var(--cobalt);color:#fff;font-family:inherit;min-width:62px}
+.run.on{background:transparent;color:var(--rose);border:1px solid var(--rose)}
+.url{font-family:var(--mono);font-size:10.5px;color:var(--mint);display:none;margin-top:3px}
+.pcard.live .url{display:block}
+.slots{margin:6px 12px 0;padding:8px 12px;border-radius:12px;background:var(--surface2);font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+/* sections */
+section{padding:90px 0}
+.sec-head{max-width:640px;margin-bottom:44px}
+.kicker{color:var(--cobalt2);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-.02em;font-weight:900;margin:10px 0 12px}
+.sec-head p{color:var(--muted);font-size:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:var(--radius);padding:26px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--cobalt2)}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--cobalt2) 16%,transparent);color:var(--cobalt2);margin-bottom:16px}
+.card h3{font-size:19px;margin-bottom:6px}.card p{color:var(--muted);font-size:15px}
+/* templates */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{background:var(--surface);border:1px solid var(--line);color:var(--muted);padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
+.tab[aria-selected=true]{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.tpl{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}
+.tpl .card:hover{transform:none}
+.tpl ul{padding-left:18px;color:var(--muted);margin-top:12px}.tpl li{margin:4px 0}
+pre{background:#0A1120;color:#DCE6FF;border-radius:14px;padding:18px;overflow:auto;font-family:var(--mono);font-size:13px;line-height:1.65;border:1px solid #1d2b4d}
+.k{color:#8FB0FF}.s{color:#70EFBC}.c{color:#6F81A8}
+/* console */
+.console{display:grid;grid-template-columns:300px 1fr;gap:18px}
+.eps{display:flex;flex-direction:column;gap:8px}
+.ep{display:flex;gap:10px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 13px;cursor:pointer;color:var(--text);font-family:var(--mono);font-size:13px}
+.ep:hover,.ep.sel{border-color:var(--cobalt2)}
+.m{font-weight:700;font-size:11px;padding:2px 6px;border-radius:5px;min-width:52px;text-align:center}
+.GET{background:#163D34;color:#70EFBC}.POST{background:#1A3A7A;color:#9EC0FF}.PATCH{background:#3E3114;color:#FFC857}.DELETE{background:#3d1520;color:#FF8A96}
+.term{background:#0A1120;border-radius:16px;border:1px solid #1d2b4d;overflow:hidden;display:flex;flex-direction:column;min-height:380px}
+.term .bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid #1d2b4d;align-items:center;color:#6F81A8;font-size:12px;font-family:var(--mono)}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#2a3b63;display:inline-block}
+.term pre{border:0;border-radius:0;flex:1;margin:0;white-space:pre-wrap}
+.status{font-weight:700}.ok{color:#70EFBC}.warn{color:#FFC857}.err{color:#FF8A96}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{background:var(--surface);border-radius:var(--radius);padding:24px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.stat b{font-size:40px;font-weight:900;letter-spacing:-.02em;display:block;color:var(--cobalt2)}
+.stat span{color:var(--muted);font-size:15px}
+/* steps */
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{display:grid;grid-template-columns:48px 1fr;gap:16px;background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:var(--radius);padding:20px}
+.step::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:12px;background:var(--cobalt);color:#fff;font-weight:900;display:grid;place-items:center}
+.step>div,.tpl>*,.console>*,.dl>*{min-width:0}
+.step h3{font-size:17px;margin-bottom:8px}
+.cmd{position:relative}.cmd pre{padding-right:80px;margin-top:6px}
+.copy{position:absolute;top:10px;right:10px;background:#1E2E52;color:#DCE6FF;border:0;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;font-family:var(--sans);font-weight:700}
+.dl{background:linear-gradient(135deg,var(--cobalt),#1534b8);border-radius:28px;padding:54px;color:#fff;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.dl h2{color:#fff}.dl p{color:#d6defc}
+.dl .btn-primary{background:#fff;color:#1534b8}
+.dl .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.dot{animation:none}html{scroll-behavior:auto}}
+@media (max-width:900px){.hero-grid,.tpl,.console,.dl{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.navlinks{display:none}.iconbtn{margin-left:auto}.hero{padding-top:48px}.dl{padding:34px}}
+@media (max-width:560px){.grid3,.stats{grid-template-columns:1fr}.wrap{padding:0 18px}section{padding:64px 0}nav .btn{display:none}.lead{font-size:17px}}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top" aria-label="Phone to Any Server home"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>Phone to Any Server</a>
+  <div class="navlinks"><a href="#features">Features</a><a href="#templates">Templates</a><a href="#console">Try the API</a><a href="#setup">Setup</a></div>
+  <button class="iconbtn" id="theme" aria-label="Toggle light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+  <a class="btn btn-primary btn-sm" href="#download">Download APK</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow"><span class="dot"></span> Python 3.13 · FastAPI · SQLite — on Android</span>
+    <h1>Your phone is now a <span class="grad">server.</span></h1>
+    <p class="lead">Run FastAPI backends, static websites and Python scripts straight from your Android phone. Each project gets its own isolated process, a private SQLite database and a URL you can open from any device on your network.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#download">⬇ Download for Android</a>
+      <a class="btn btn-ghost" href="https://github.com/Shreeyanshjanu/Phone_To_Any_Server">★ View on GitHub</a>
+    </div>
+    <div class="meta"><span>No root</span><span>Works offline</span><span>Android 9+</span><span>Open source</span></div>
+  </div>
+  <div>
+    <div class="phone" aria-label="Interactive app preview">
+      <div class="screen">
+        <div class="sbar"><span>9:41</span><span>5G ▮▮▮ 86%</span></div>
+        <div class="appbar"><b>Phone to Any Server</b><small id="slotTxt">0/3 slots active · LAN</small></div>
+        <div class="list" id="plist"></div>
+        <div class="slots"><span>Auto-stop</span><span id="timer">30:00</span></div>
+      </div>
+    </div>
+    <p class="hint">Tap <b>Run</b> — this preview works like the real app.</p>
+  </div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Features</span><h2>A real backend toolkit in your pocket</h2><p>Everything you need to prototype, demo or teach backend development — without a laptop or a cloud bill.</p></div>
+  <div class="grid3">
+    <div class="card reveal"><div class="ic">⚡</div><h3>FastAPI on device</h3><p>Uvicorn serves your app with interactive <code>/docs</code>, request limits and a health check.</p></div>
+    <div class="card reveal"><div class="ic">🧱</div><h3>3 isolated workers</h3><p>Run up to three projects at once, each in its own Android process with a session timer.</p></div>
+    <div class="card reveal"><div class="ic">🗄️</div><h3>Private SQLite per project</h3><p>Query console, schema view, backup/restore and CSV import/export built in.</p></div>
+    <div class="card reveal"><div class="ic">📦</div><h3>Export everything</h3><p>One tap downloads a ZIP with every schema, every row as CSV, a restorable SQL dump and a manifest.</p></div>
+    <div class="card reveal"><div class="ic">📁</div><h3>Import & edit</h3><p>Import a .zip, .py or .html, edit files in-app, and set <code>APP_*</code> environment variables.</p></div>
+    <div class="card reveal"><div class="ic">🛡️</div><h3>Safe by default</h3><p>ZIP path checks, blocked ATTACH/PRAGMA, secrets redacted from logs, loopback-only unless you enable LAN.</p></div>
+  </div>
+</div></section>
+
+<section id="templates" style="background:var(--bg2)"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Templates</span><h2>Start from a working project</h2><p>Four bundled starters you can run in one tap, then edit right on the phone.</p></div>
+  <div class="tabs" role="tablist" id="tplTabs"></div>
+  <div class="tpl"><div class="card" id="tplInfo"></div><pre id="tplCode" aria-live="polite"></pre></div>
+</div></section>
+
+<section id="console"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Try the API</span><h2>Pocket Notes, live in your browser</h2><p>A simulation of the bundled Pocket Notes API. Send requests and watch the responses — same behavior as on the phone, including validation errors.</p></div>
+  <div class="console">
+    <div class="eps" id="eps"></div>
+    <div class="term"><div class="bar"><i></i><i></i><i></i>&nbsp; http://10.0.0.42:53001</div><pre id="out">Pick a request on the left to send it.</pre></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="stats">
+    <div class="stat reveal"><b data-n="63">0</b><span>Postman assertions passing</span></div>
+    <div class="stat reveal"><b data-n="46">0</b><span>API requests in the collection</span></div>
+    <div class="stat reveal"><b data-n="3">0</b><span>Concurrent worker processes</span></div>
+    <div class="stat reveal"><b data-n="4">0</b><span>Bundled project templates</span></div>
+  </div>
+</div></section>
+
+<section id="setup" style="background:var(--bg2)"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Setup</span><h2>Build it yourself</h2><p>Needs JDK 21, Android SDK 36 and Python 3.13. Full details are in the README.</p></div>
+  <div class="steps">
+    <div class="step reveal"><div><h3>Clone the repository</h3><div class="cmd"><pre>git clone https://github.com/Shreeyanshjanu/Phone_To_Any_Server.git
+cd Phone_To_Any_Server</pre><button class="copy">Copy</button></div></div></div>
+    <div class="step reveal"><div><h3>Create the Python build environment</h3><div class="cmd"><pre>python -m venv .venv
+.venv\Scripts\pip install -r engine\requirements.txt</pre><button class="copy">Copy</button></div></div></div>
+    <div class="step reveal"><div><h3>Point Gradle at your Android SDK</h3><div class="cmd"><pre>echo sdk.dir=C\:/Users/&lt;you&gt;/AppData/Local/Android/Sdk &gt; local.properties</pre><button class="copy">Copy</button></div></div></div>
+    <div class="step reveal"><div><h3>Build, test and install</h3><div class="cmd"><pre>gradlew.bat :app:assembleDebug :app:testDebugUnitTest -PbuildPython=.venv\Scripts\python.exe
+adb install -r android\app\build\outputs\apk\debug\app-debug.apk</pre><button class="copy">Copy</button></div></div></div>
+  </div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <div class="dl reveal">
+    <div><h2>Get the app</h2><p>Debug build v0.1.0 for Android 9 and newer (arm64 & x86_64). Allow “install unknown apps” when prompted.</p></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn-primary" href="https://github.com/Shreeyanshjanu/Phone_To_Any_Server/releases/latest/download/PhoneToAnyServer-0.1.0-debug.apk">⬇ Download APK</a>
+      <a class="btn btn-ghost" href="https://github.com/Shreeyanshjanu/Phone_To_Any_Server/releases/latest">Release notes</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>Phone to Any Server · Built with Kotlin, Jetpack Compose and Chaquopy</span><a href="https://github.com/Shreeyanshjanu/Phone_To_Any_Server">github.com/Shreeyanshjanu/Phone_To_Any_Server</a></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+// theme
+const root=document.documentElement;
+const saved=localStorage.getItem('theme');
+if(saved)root.dataset.theme=saved;else if(matchMedia('(prefers-color-scheme: light)').matches)root.dataset.theme='light';
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('theme',root.dataset.theme)};
+// phone mock
+const projects=[{t:'Pocket Notes API',e:'main.py:app',b:'api',l:'FastAPI'},{t:'Auth & Data Portal',e:'main.py:app',b:'api',l:'FastAPI'},{t:'Static Website',e:'index.html',b:'site',l:'Static Site'},{t:'Python Script',e:'main.py',b:'py',l:'Python Script'}];
+const live=new Set();let deadline=null;
+function renderPhone(){
+  $('#plist').innerHTML=projects.map((p,i)=>`<div class="pcard ${live.has(i)?'live':''}"><div class="info"><span class="badge b-${p.b}">${p.l}</span><div class="t">${p.t}</div><div class="e">${p.e}</div><div class="url">● ${p.b==='py'?'running script…':'http://10.0.0.42:'+(53001+i*1117)}</div></div><button class="run ${live.has(i)?'on':''}" data-i="${i}" aria-label="${live.has(i)?'Stop':'Run'} ${p.t}">${live.has(i)?'Stop':'▶ Run'}</button></div>`).join('');
+  $('#slotTxt').textContent=`${live.size}/3 slots active · LAN`;
+}
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('.run');if(!b)return;const i=+b.dataset.i;
+  if(live.has(i))live.delete(i);else{if(live.size>=3){b.textContent='Full';setTimeout(renderPhone,900);return}live.add(i);if(!deadline)deadline=Date.now()+30*60e3}
+  if(!live.size)deadline=null;renderPhone()});
+setInterval(()=>{const r=deadline?Math.max(0,deadline-Date.now()):30*60e3;$('#timer').textContent=`${String(Math.floor(r/60e3)).padStart(2,'0')}:${String(Math.floor(r/1e3)%60).padStart(2,'0')}`},1000);
+renderPhone();
+// templates
+const T={
+ 'Pocket Notes API':{d:'FastAPI + SQLite CRUD service with interactive /docs.',f:['Create, list, search, edit, pin and delete notes','Pagination and input validation (422 on bad input)','Private SQLite file via PHONE_DB'],c:`<span class="k">@app.post</span>(<span class="s">"/notes"</span>, status_code=<span class="s">201</span>)
+<span class="k">def</span> create_note(note: NoteIn):
+    now = int(time.time())
+    <span class="k">with</span> closing(db()) <span class="k">as</span> conn, conn:
+        cur = conn.execute(
+            <span class="s">"INSERT INTO notes_v2(text, pinned, created_at, updated_at) VALUES (?,?,?,?)"</span>,
+            (note.text, int(note.pinned), now, now))
+        <span class="k">return</span> fetch(conn, cur.lastrowid)`},
+ 'Auth & Data Portal':{d:'Login website plus dynamic SQLite tables — no hardcoded schema.',f:['Register, login, logout with PBKDF2 password hashing','Bearer token or HttpOnly cookie sessions, 7-day expiry','Create tables and rows from the browser; identifiers validated'],c:`<span class="k">@app.post</span>(<span class="s">"/api/auth/login"</span>)
+<span class="k">def</span> login(payload: AuthPayload, response: Response):
+    row = conn.execute(<span class="s">"SELECT id, username, password_hash FROM users WHERE username = ?"</span>, (username,)).fetchone()
+    <span class="k">if not</span> row <span class="k">or not</span> verify_password(payload.password, row[<span class="s">"password_hash"</span>]):
+        <span class="k">raise</span> HTTPException(<span class="s">401</span>, <span class="s">"Invalid username or password"</span>)
+    raw_token = secrets.token_urlsafe(<span class="s">32</span>)`},
+ 'Static Website':{d:'Responsive HTML landing page served over HTTP.',f:['Drop in any index.html, CSS and assets','Source files (.py, .db, dotfiles) are never served','Share the LAN URL with anyone on your Wi-Fi'],c:`<span class="c">&lt;!-- index.html --&gt;</span>
+&lt;main&gt;
+  &lt;h1&gt;Hello from my phone&lt;/h1&gt;
+  &lt;p&gt;This page is served by an Android device.&lt;/p&gt;
+&lt;/main&gt;`},
+ 'Python Script':{d:'Background Python 3.13 task with live log output.',f:['Runs in its own worker process','stdout/stderr streamed to the Logs tab','APP_* secrets are redacted from logs'],c:`<span class="k">import</span> os, time
+
+<span class="k">for</span> step <span class="k">in</span> range(<span class="s">5</span>):
+    print(f<span class="s">"{os.environ['PHONE_PROJECT']} · step {step + 1}/5"</span>)
+    time.sleep(<span class="s">1</span>)
+print(<span class="s">"Done!"</span>)`}};
+const tabs=$('#tplTabs');
+Object.keys(T).forEach((k,i)=>{const b=document.createElement('button');b.className='tab';b.role='tab';b.textContent=k;b.setAttribute('aria-selected',i===0);b.onclick=()=>showTpl(k);tabs.appendChild(b)});
+function showTpl(k){[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===k));const t=T[k];$('#tplInfo').innerHTML=`<h3>${k}</h3><p>${t.d}</p><ul>${t.f.map(x=>`<li>${x}</li>`).join('')}</ul>`;$('#tplCode').innerHTML=t.c}
+showTpl('Pocket Notes API');
+// API console simulation
+let notes=[],nid=1;const now=()=>Math.floor(Date.now()/1e3);
+const reqs=[
+ ['GET','/',()=>[200,{message:'Hello from your phone!',project:'Pocket Notes API',docs:'/docs'}]],
+ ['POST','/notes',()=>{const n={id:nid++,text:'Buy milk',pinned:false,created_at:now(),updated_at:now()};notes.push(n);return[201,n]},{text:'  Buy milk  '}],
+ ['POST','/notes  (blank)',()=>[422,{detail:[{loc:['body','text'],msg:'text must not be blank',type:'value_error'}]}],{text:'   '}],
+ ['GET','/notes',()=>[200,[...notes].sort((a,b)=>b.pinned-a.pinned||b.id-a.id)]],
+ ['PATCH','/notes/{id}',()=>{const n=notes[notes.length-1];if(!n)return[404,{detail:'Note 1 not found'}];Object.assign(n,{pinned:true,updated_at:now()});return[200,n]},{pinned:true}],
+ ['DELETE','/notes/{id}',()=>{const n=notes.pop();return n?[204,null]:[404,{detail:'Note not found'}]}],
+ ['GET','/notes/999',()=>[404,{detail:'Note 999 not found'}]],
+];
+$('#eps').innerHTML=reqs.map((r,i)=>`<button class="ep" data-i="${i}"><span class="m ${r[0]}">${r[0]}</span>${r[1]}</button>`).join('');
+$('#eps').addEventListener('click',async e=>{const b=e.target.closest('.ep');if(!b)return;document.querySelectorAll('.ep').forEach(x=>x.classList.toggle('sel',x===b));
+  const [m,p,fn,body]=reqs[+b.dataset.i];const path=p.split(' ')[0].replace('{id}',notes.length?notes[notes.length-1].id:1);
+  const out=$('#out');out.innerHTML=`<span class="c">$ curl -X ${m} http://10.0.0.42:53001${path}${body?` -d '${JSON.stringify(body)}'`:''}</span>\n\n<span class="c">sending…</span>`;
+  await new Promise(r=>setTimeout(r,260+Math.random()*200));
+  const [code,res]=fn();const cls=code<300?'ok':code<500?'warn':'err';
+  out.innerHTML=`<span class="c">$ curl -X ${m} http://10.0.0.42:53001${path}${body?` -d '${JSON.stringify(body)}'`:''}</span>\n\n<span class="status ${cls}">HTTP/1.1 ${code} ${({200:'OK',201:'Created',204:'No Content',404:'Not Found',422:'Unprocessable Entity'})[code]}</span>\n${res===null?'':JSON.stringify(res,null,2).replace(/</g,'&lt;')}`});
+// copy buttons
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const t=b.previousElementSibling.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',1500)});
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');const n=e.target.querySelector('[data-n]');if(n){const to=+n.dataset.n;let v=0;const st=setInterval(()=>{v=Math.min(to,v+Math.ceil(to/30));n.textContent=v;if(v>=to)clearInterval(st)},30)}io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
