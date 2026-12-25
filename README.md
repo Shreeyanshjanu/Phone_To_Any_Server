@@ -7,13 +7,12 @@ Run FastAPI backends, static websites and Python 3.13 scripts directly on Androi
 
 [![Release](https://img.shields.io/github/v/release/Shreeyanshjanu/Phone_To_Any_Server?color=214AE8&label=release)](https://github.com/Shreeyanshjanu/Phone_To_Any_Server/releases/latest)
 [![Website](https://img.shields.io/badge/website-live-5D7FFF)](https://shreeyanshjanu.github.io/Phone_To_Any_Server/)
-[![हिंदी](https://img.shields.io/badge/वेबसाइट-हिंदी-70EFBC)](https://shreeyanshjanu.github.io/Phone_To_Any_Server/?lang=hi)
 ![Android](https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![Postman](https://img.shields.io/badge/Postman-63%2F63%20passing-FF6C37?logo=postman&logoColor=white)
 
-[**⬇ Download APK**](https://github.com/Shreeyanshjanu/Phone_To_Any_Server/releases/latest/download/PhoneToAnyServer-1.0.0.apk) · [**🌐 Website**](https://shreeyanshjanu.github.io/Phone_To_Any_Server/) · [**🇮🇳 हिंदी**](https://shreeyanshjanu.github.io/Phone_To_Any_Server/?lang=hi) · [**📦 Releases**](https://github.com/Shreeyanshjanu/Phone_To_Any_Server/releases)
+[**⬇ Download APK**](https://github.com/Shreeyanshjanu/Phone_To_Any_Server/releases/latest/download/PhoneToAnyServer-1.0.0.apk) · [**🌐 Website**](https://shreeyanshjanu.github.io/Phone_To_Any_Server/) · [**📦 Releases**](https://github.com/Shreeyanshjanu/Phone_To_Any_Server/releases)
 
 </div>
 
@@ -329,7 +328,7 @@ Phone_To_Any_Server/
 ├── templates/         # api · portal · site · script starters
 ├── postman/           # Postman collection + generator
 ├── tools/run_local.py # Run a template on your PC with the phone's guard
-└── docs/              # GitHub Pages website (English + हिंदी)
+└── docs/              # GitHub Pages website
 ```
 
 ---
@@ -374,12 +373,11 @@ Run a single command with `git -c safe.directory=<repo-path> <command>`, or trus
 - [ ] Update Compose, Hilt and OkHttp to their latest versions
 - [ ] Pydantic v2
 - [ ] Instrumented UI tests on device
-- [ ] Hindi translation inside the app
 
 ---
 
 <div align="center">
 
-Built with Kotlin, Jetpack Compose and Chaquopy · [Website](https://shreeyanshjanu.github.io/Phone_To_Any_Server/) · [हिंदी](https://shreeyanshjanu.github.io/Phone_To_Any_Server/?lang=hi)
+Built with Kotlin, Jetpack Compose and Chaquopy · [Website](https://shreeyanshjanu.github.io/Phone_To_Any_Server/)
 
 </div>
